@@ -1,10 +1,26 @@
-from flask import Flask, render_template, request, jsonify
+import streamlit as st
+import streamlit.components.v1 as components
 
-app = Flask(__name__)
+st.set_page_config(
+    page_title="SI-NOMO — Sistem Identifikasi Nomophobia",
+    page_icon="📱",
+    layout="wide",
+    initial_sidebar_state="collapsed"
+)
 
-@app.route("/")
-def home():
-    return render_template("index.html")
+st.markdown("""
+    <style>
+        .block-container {
+            padding: 0rem !important;
+            max-width: 100% !important;
+        }
+        header, footer, #MainMenu {
+            visibility: hidden;
+        }
+    </style>
+""", unsafe_allow_html=True)
 
-if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+with open("templates/index.html", "r", encoding="utf-8") as f:
+    html_code = f.read()
+
+components.html(html_code, height=1100, scrolling=True)
